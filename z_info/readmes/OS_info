@@ -1,0 +1,30 @@
+
+ge96dav2@cm2login1:~> cat /etc/os-release
+NAME="SLES"
+VERSION="15-SP1"
+VERSION_ID="15.1"
+PRETTY_NAME="SUSE Linux Enterprise Server 15 SP1"
+ID="sles"
+ID_LIKE="suse"
+ANSI_COLOR="0;32"
+CPE_NAME="cpe:/o:suse:sles:15:sp1"
+ge96dav2@cm2login1:~> uname -a
+Linux cm2login1 4.12.14-197.108-default #1 SMP Tue Mar 1 18:11:35 UTC 2022 (2b1bf36) x86_64 x86_64 x86_64 GNU/Linux
+ge96dav2@cm2login1:~> lsb_release -a
+If 'lsb_release' is not a typo you can use command-not-found to lookup the package that contains it, like this:
+    cnf lsb_release
+ge96dav2@cm2login1:~> cat /etc/redhat-release
+cat: /etc/redhat-release: No such file or directory
+ge96dav2@cm2login1:~> cat /etc/fedora-release
+cat: /etc/fedora-release: No such file or directory
+ge96dav2@cm2login1:~> cat /etc/SuSE-release
+SUSE Linux Enterprise Server 15 (x86_64)
+VERSION = 15
+PATCHLEVEL = 1
+
+ge96dav2@cm2login1:~> ldd --version
+ldd (GNU libc) 2.26
+Copyright (C) 2017 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Written by Roland McGrath and Ulrich Drepper.

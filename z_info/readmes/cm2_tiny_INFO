@@ -1,0 +1,10 @@
+ CoolMUC-2 (28-way Haswell-EP nodes with Infiniband FDR14 interconnect and 2 hardware threads per physical core)
+
+ 28 physical cores
+ 2 hardware threads per physical core
+ 56 threads per node
+
+ 4 nodes = 56*4 = 224
+
+
+ mem limit = 56 Gb per node = 224 Gb

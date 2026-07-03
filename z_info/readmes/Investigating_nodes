@@ -1,0 +1,9 @@
+scontrol -M cm4_tiny show node i23r04c04s10 #full node
+
+sinfo -M cm4_tiny -Nel # nodes in cluster
+
+sstat -j 626898.batch --format=JobID,MaxRSS,AveRSS,MaxVMSize # job state
+
+sacct -M cm4_tiny -j 9181 --long 
+
+sacct -M cm4_tiny -j 9181 --format=JobID,StepID,NodeList,CPUTime,AllocTRES,MaxRSS -l 

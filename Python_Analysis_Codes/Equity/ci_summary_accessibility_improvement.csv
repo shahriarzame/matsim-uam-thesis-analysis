@@ -1,0 +1,2 @@
+n_trips,concentration_index,area_under_curve,interpretation,mean_income,median_income,mean_improvement_ratio,median_improvement_ratio,bottom_20_pct_share,bottom_50_pct_share,top_20_pct_share,beta,min_income_filter,max_income_filter
+9498,-0.11390755620941606,0.44304622189529197,STRONGLY PRO-RICH,6062.217308907138,6336.0,9.481602053833965,1.1667422790093962,11.474041935231334,41.562312384894625,23.678401737264554,0.05,500,10000

@@ -1,0 +1,52 @@
+In this code we will implement the code to analyze the accessibility per trip, aggregate the acccessibility over all random runs, then analyze the Equity through = Gini or Concentration Curves. We will only consider the SavedTravelTime, since Saved Generalized Cost gives us very low accesibility improvement. 
+
+Main idea is to take the optimization_trips_input_accessibility_allTrips.csv (as the base scenario without UAM, which gives us the base travel time by car) and the output_trip_indicators.csv (for each scenario which has only the SavedTravelTime). We use the base car_tt, we subtract the SavedTravelTime from the car_tt, which gives us the uam_tt. 
+
+Here we consider Accessibility improvement for one destination, not like usual multiple opportunities. Therefore the standard equation of Accessiblity = Number of opportunities * Impedence Function, here  Number of opportunities  = 1, and Impedence Function = e^(-beta*tt).
+
+Thus we do,
+Accessibility Improv Ratio = (access_uam - access_car)/access_car
+
+Thus for each trip we have an Access_improv_ratio
+
+We then do gini / CC for each income group
+
+
+
+Details (GPT prompt):
+
+1. 
+
+My input csvs look like this.
+
+optimization_trips_input_accessibility_allTrips.csv
+Trip ID,Person ID,HH_income,Age,Trip Purpose,UAM probability,Car probability,PT probability,car_distance,pt_distance,SavedGeneralizedCost,SavedEmission,SavedTravelTime,Access Vertiport ID,Access Travel Time,Access Distance,Access Mode,Egress Vertiport ID,Egress Travel Time,Egress Distance,Egress Mode,Flight Distance,Flight Time,Current Mode,Car Ownership,Income,Household ID,Gender,Relationship,Occupation,Driver License,Education
+1490202,4360495,1575.0,53,HBW,0,1.0,0.0,41918.62373228526,37384.4775575351,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,0,1,8100.0,2097190,1,child,2,true,1
+
+
+optimization_trips_input_accessibility_allTrips.csv
+id,person,travel_time_car,travel_time_pt,purpose,origin_plz,origin_plz_jobs,origin_plz_All,destination_plz,destination_plz_jobs,destination_plz_All
+1490201,4360489,1221.9058601184845,9744.778,HBW,86830.0,7110.0,244.0,86459.0,2435.0,91.0
+
+In this code we will implement the code to analyze the accessibility per trip.
+
+Main idea is to take the optimization_trips_input_accessibility_allTrips.csv (as the base scenario without UAM, which gives us the base travel time by car (car_tt) in column travel_time_car) and the output_trip_indicators.csv (for each scenario which has only the SavedTravelTime). We use the base car_tt, we subtract the SavedTravelTime from the car_tt, which gives us the uam_tt. 
+
+Here we consider Accessibility improvement for one destination, not like usual multiple opportunities. Therefore the standard equation of Accessiblity = Number of opportunities * Impedence Function, here  Number of opportunities  = 1, and Impedence Function = e^(-beta*tt).
+
+Thus we do,
+Accessibility Improv Ratio = (access_uam - access_car)/access_car
+
+Thus for each trip we have an Access_improv_ratio
+
+I want you to create a python code where I can give the paths as inputs. And the output would be a csv output, i specify the output path. 
+
+
+
+
+2. 
+
+With the output of access_improvement_per_trip, I would like to do a gini analysis. I would to know how equitable the scenario is based on the income. I am not quite sure if Gini or Concentration Curve is good for it. I would like the code to be a continuation of the previous code, and use the df not the output csv.
+An inspirtation for the code:
+
+

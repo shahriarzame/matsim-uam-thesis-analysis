@@ -1,0 +1,4 @@
+Use this to find the Conda Path
+
+(base) ge96dav2@cm4login1:/dss/dssfs02/lwp-dss-0001/pr74mo/pr74mo-dss-0000/master-thesis-projects> conda info --base
+/dss/dsshome1/lrz/sys/spack/release/22.2.1/opt/x86_64/anaconda3/2021.05-gcc-lz2tmnt

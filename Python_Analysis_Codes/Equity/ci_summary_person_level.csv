@@ -1,0 +1,2 @@
+analysis_level,n_persons,n_trips_total,concentration_index,area_under_curve,interpretation,mean_income,median_income,mean_improvement,median_improvement,bottom_20_pct_share,bottom_50_pct_share,top_20_pct_share,beta,min_income_filter,max_income_filter,ci_trip_level_comparison
+person,6941,7131,0.25376516747970035,0.3731174162601498,STRONGLY PRO-POOR (benefits favor low-income),6083.12174038323,6348.0,12.738388131856924,1.1175950289618015,0.07496116827680731,0.22878016733455778,0.3298031317864205,0.05,500,10000,0.2534868658956183

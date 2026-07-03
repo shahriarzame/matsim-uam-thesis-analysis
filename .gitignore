@@ -1,0 +1,30 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# --- Jupyter/OS/editor junk ---
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# --- MATSim-UAM: has its own git repo ---
+# github.com/shahriarzame/MATSim-UAM_incremental_landuse
+/MATSim-UAM/
+
+# --- Large data: exceeds GitHub's 100 MB limit ---
+# Local QGIS preprocessing intermediate (built by create-trips-plz-opp.ipynb),
+# regenerable and unused on the cluster - kept out of git on purpose.
+Python_Local_Codes/Accessibility/Plz-based-Accessibility/origin_trips_opportunities_2.csv
+
+# --- Simulation data lives elsewhere (input/ tree), never in this repo ---
+input/

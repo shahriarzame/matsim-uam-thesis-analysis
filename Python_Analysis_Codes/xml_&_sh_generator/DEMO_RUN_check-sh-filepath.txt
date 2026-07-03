@@ -1,0 +1,76 @@
+#!/bin/bash
+#SBATCH -o ./logfile_%x_%j_%N.log
+#SBATCH -J demo_check
+#SBATCH --get-user-env
+#SBATCH --clusters=inter
+#SBATCH --partition=cm4_inter
+#SBATCH --ntasks=1
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=1
+#SBATCH --export=none
+#SBATCH --mail-type=end
+#SBATCH --mail-user=shahriar.zame@tum.de
+#SBATCH --time=00:10:00
+
+date
+hostname
+
+classpath="/dss/dssfs02/lwp-dss-0001/pr74mo/pr74mo-dss-0000/master-thesis-projects/Shahriar/MATSim-UAM/matsim-uam-3.0.0-jar-with-dependencies.jar"
+
+# Java commands placeholders
+java_command_normal="echo [CHECK] java -Djava.awt.headless=true -Xmx97G -cp $classpath --add-opens java.base/java.lang=ALL-UNNAMED"
+java_command_rerun="echo [CHECK] java -Djava.awt.headless=true -Xmx97G -cp $classpath --add-opens java.base/java.lang=ALL-UNNAMED"
+
+# Function to check file paths in a command
+check_paths_in_command() {
+  echo "Checking paths in command: $1"
+  for arg in $1; do
+    if [[ "$arg" == /* ]] && [[ ! "$arg" == *.java ]] && [[ ! "$arg" =~ ^java ]]; then
+      if [[ -e $arg ]]; then
+        echo "[OK] Path exists: $arg"
+      else
+        echo "[ERROR] Path does not exist: $arg"
+      fi
+    fi
+  done
+}
+
+# Array of commands : PUT ALL THE # commands after # java commands inside the parantheses
+commands=(
+  "$java_command_normal net.bhl.matsim.uam.optimization.SimulatedAnnealingForPartD /dss/dssfs02/lwp-dss-0001/pr74mo/.../optimization_trips_cc_0.9228.csv /dss/dssfs02/lwp-dss-0001/pr74mo/.../config_munich_shahriar.xml /dss/dssfs02/lwp-dss-0001/pr74mo/.../vertiport_candidates_1hcap.csv"
+  "$java_command_rerun net.bhl.matsim.uam.optimization.SimulatedAnnealingForPartD /dss/dssfs02/lwp-dss-0001/pr74mo/.../optimization_trips_cc_0.9361.csv /dss/dssfs02/lwp-dss-0001/pr74mo/.../config_munich_shahriar.xml /dss/dssfs02/lwp-dss-0001/pr74mo/.../vertiport_candidates_1hcap.csv"
+  # Add other commands as necessary
+)
+
+# Check paths for each command
+for command in "${commands[@]}"; do
+  check_paths_in_command "$command"
+done
+
+echo "Demo check completed."
+date
+
+
+********
+chmod +x demo_check.sh # TO MAKE IT RUNNABLE
+sbatch demo_check.sh # RUN
+
+
+##################
+
+To modify the script for a demo run that only checks the correctness of the file paths without executing the real commands, we can replace the actual commands with ls commands or a similar approach to verify the existence of the files and directories referenced in the paths. Below is a modified version of your script:
+
+###
+
+Explanation of the Modifications:
+Command Replacement: Instead of executing the real commands, it uses a placeholder echo or ls to confirm that the paths exist.
+Path Checking: A function (check_paths_in_command) iterates through the arguments of each command and verifies if they exist using -e.
+Demo Run: The script is set up to complete quickly without performing any actual computation.
+You can run this modified script on your login node to validate the paths. If any path is invalid, the script will print an error message for that path.
+
+
+
+
+
+
+

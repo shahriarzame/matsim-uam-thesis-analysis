@@ -1,0 +1,152 @@
+To profile **CPU usage, memory usage, and other performance metrics** on your cluster while running your **MATSim-based simulation**, you need to install and use a **profiler**. Since you are using **Slurm on an HPC cluster**, the best options depend on whether you have **sudo access** or need to work within your user environment.
+
+---
+
+## **1. Choosing a Profiler**
+Here are some tools that will help you monitor performance **without needing root access**:
+
+| **Profiler**   | **Tracks** | **Best for** |
+|---------------|-----------|-------------|
+| `htop`        | CPU, Memory | Live monitoring of running processes |
+| `pidstat`     | CPU, Memory, I/O | Logging process usage over time |
+| `vmstat`      | CPU, Memory, I/O | Overall system performance trends |
+| `slurm-prolog/epilog` | Slurm-specific metrics | Slurm job-level profiling |
+| `perf`        | CPU cycles, cache misses | Low-level performance analysis |
+| `time`        | Runtime and memory | Simple per-job stats |
+
+For **detailed profiling**, I recommend `pidstat`, `htop`, and **Slurm built-in metrics**.
+
+---
+
+## **2. Installing a Profiler on Your Cluster**
+If you **have sudo access**, you can install these using:
+```bash
+sudo apt install sysstat htop perf
+```
+If **you don't have sudo**, you can still use:
+- **Slurm monitoring tools** (no installation needed)
+- **User-space profilers** like `htop` and `pidstat` (which are often pre-installed)
+- **Python-based monitoring scripts** for logging performance metrics
+
+---
+
+## **3. Running the Profiler with Your Simulation**
+Here’s how you can **record CPU, memory, and I/O usage** while your job runs.
+
+### **(A) Using `pidstat` for CPU, Memory & I/O**
+This will log usage every **10 seconds** to `profiling.log`:
+```bash
+pidstat -dur -h 10 > profiling.log &
+```
+- `-d` → Disk I/O usage
+- `-u` → CPU usage
+- `-r` → Memory usage
+- `-h` → Human-readable format
+- `10` → Updates every **10 seconds**
+- `&` → Runs in background
+
+Stop it after your job finishes with:
+```bash
+pkill pidstat
+```
+
+---
+
+### **(B) Using Slurm's Built-in Job Profiling**
+Slurm tracks resource usage automatically. After your job finishes, get detailed resource usage with:
+```bash
+sacct -j <job_id> --format=JobID,JobName,MaxRSS,Elapsed,AveCPU
+```
+Or while it's running:
+```bash
+sstat -j <job_id> --format=JobID,AveCPU,AveRSS,MaxRSS
+```
+
+---
+
+### **(C) Using `htop` for Live Monitoring**
+To monitor the simulation **while it runs**, start:
+```bash
+htop
+```
+Press:
+- `F6` to sort by CPU usage
+- `F2` to configure columns (memory, load average, etc.)
+
+---
+
+### **(D) Python Script for Continuous Logging**
+If you want **custom logs** for CPU & Memory usage, use:
+```python
+import psutil
+import time
+
+with open("resource_usage.log", "w") as f:
+    f.write("Time,CPU_Usage,Memory_Usage\n")
+    while True:
+        cpu = psutil.cpu_percent()
+        memory = psutil.virtual_memory().percent
+        f.write(f"{time.time()},{cpu},{memory}\n")
+        f.flush()
+        time.sleep(10)  # Log every 10 seconds
+```
+Run it **in the background**:
+```bash
+python3 monitor.py &
+```
+Stop it after the simulation:
+```bash
+pkill -f monitor.py
+```
+
+---
+
+## **4. Automate Profiling with Slurm Job Script**
+You can **automate profiling** inside your Slurm script. Example:
+```bash
+#!/bin/bash
+#SBATCH --job-name=simulation
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH --mem=1000G
+#SBATCH --time=48:00:00
+#SBATCH --output=slurm-%j.out
+
+# Start profiling
+pidstat -dur -h 10 > profiling.log &
+
+# Run your MATSim simulation
+java -Xmx900G -jar matsim.jar config.xml
+
+# Stop profiling
+pkill pidstat
+```
+---
+
+## **5. Visualizing the Data**
+Once you have `profiling.log`, you can analyze it:
+```bash
+awk '{print $1, $2, $8, $9}' profiling.log | column -t | head -n 20
+```
+Or plot it using Python:
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("profiling.log", delim_whitespace=True, names=["Time", "PID", "CPU", "Memory"])
+plt.plot(df["Time"], df["CPU"], label="CPU Usage (%)")
+plt.plot(df["Time"], df["Memory"], label="Memory Usage (%)")
+plt.legend()
+plt.show()
+```
+
+---
+
+## **Summary**
+✅ **For lightweight monitoring:** Use `htop`  
+✅ **For automated logging:** Use `pidstat`  
+✅ **For Slurm-integrated tracking:** Use `sacct` & `sstat`  
+✅ **For deep profiling:** Use `perf`  
+✅ **For custom logs & plots:** Use Python  
+
+Would you like help setting this up in your cluster environment? 🚀
